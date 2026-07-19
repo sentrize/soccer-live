@@ -1,26 +1,354 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   FOOTBALL WORLD CUP LIVE — DESIGN SYSTEM (Tailwind v4 @theme)
+   Dark-futuristic broadcast palette: blue→purple brand, trophy gold accent,
+   cyan-blue neon data highlight, broadcast-safe semantics.
+   Authored on a fixed 1920×1080 canvas; StageScaler maps to 1080p/4K.
+   ============================================================================ */
+
+@theme {
+  /* ---- Grounds (blue-biased neutrals) ---- */
+  --color-void: #05060d;
+  --color-base: #0a0e1a;
+  --color-surface: #111629;
+  --color-elevated: #1a2138;
+  --color-overlay: #232b45;
+  --color-panel: #0b1120;
+
+  /* ---- Brand primaries ---- */
+  --color-blue-deep: #0b1e5b;
+  --color-blue-core: #1e4bd8;
+  --color-blue-bright: #3b82f6;
+  --color-blue-electric: #38bdf8;
+  --color-purple-deep: #2e1065;
+  --color-purple-core: #7c3aed;
+  --color-purple-bright: #a855f7;
+  --color-purple-neon: #c084fc;
+
+  /* ---- Accents ---- */
+  --color-gold: #ffc933;
+  --color-gold-deep: #e0a017;
+  --color-gold-glow: #ffde7a;
+  --color-live: #22e07a;
+  --color-live-deep: #0f9e52;
+  --color-danger: #ff3b4e;
+  --color-danger-deep: #c81e30;
+  --color-silver: #c7cedb;
+  --color-silver-glow: #eaeff7;
+  --color-card-yellow: #ffcb2e;
+
+  /* ---- Text (blue-tinted whites) ---- */
+  --color-ink: #ffffff;
+  --color-ink-soft: #e8ecf5;
+  --color-ink-mute: #a9b2c9;
+  --color-ink-faint: #6b7593;
+
+  /* ---- Fonts (see fonts.ts for next/font wiring) ---- */
+  --font-display: var(--font-oswald), "Arial Narrow", sans-serif;
+  --font-condensed: var(--font-barlow), "Arial Narrow", sans-serif;
+  --font-ui: var(--font-inter), system-ui, sans-serif;
+  --font-stat: var(--font-saira), "Arial Narrow", sans-serif;
+  --font-hud: var(--font-rajdhani), sans-serif;
+
+  /* ---- Type scale (rem @ 16px root on 1080p) ---- */
+  --text-score-hero: 8.5rem;
+  --text-score-hero--line-height: 0.95;
+  --text-score: 5rem;
+  --text-score--line-height: 1;
+  --text-display-1: 4rem;
+  --text-display-1--line-height: 1;
+  --text-display-2: 3rem;
+  --text-display-2--line-height: 1.05;
+  --text-stat-lg: 2.5rem;
+  --text-stat-lg--line-height: 1;
+  --text-clock: 2.125rem;
+  --text-clock--line-height: 1;
+  --text-h1: 2.25rem;
+  --text-h1--line-height: 1.1;
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 1.15;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.2;
+  --text-stat: 1.5rem;
+  --text-stat--line-height: 1.2;
+  --text-body-lg: 1.5rem;
+  --text-body-lg--line-height: 1.5;
+  --text-body: 1.25rem;
+  --text-body--line-height: 1.5;
+  --text-ticker: 1.375rem;
+  --text-ticker--line-height: 1;
+  --text-label: 1.125rem;
+  --text-label--line-height: 1;
+  --text-caption: 1rem;
+  --text-caption--line-height: 1.3;
+
+  /* ---- Spacing (8px base) ---- */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-safe-x: 96px;
+  --spacing-safe-y: 54px;
+  --spacing-as-x: 67px;
+  --spacing-as-y: 38px;
+
+  /* ---- Radius ---- */
+  --radius-chip: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --radius-modal: 20px;
+
+  /* ---- Elevation + glow shadows ---- */
+  --shadow-e1: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-e2: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-e3: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --shadow-e4: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --shadow-e5: 0 32px 80px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-glow-blue-sm: 0 0 8px rgba(56, 189, 248, 0.6), 0 0 20px rgba(56, 189, 248, 0.35);
+  --shadow-glow-blue: 0 0 12px rgba(56, 189, 248, 0.8), 0 0 32px rgba(56, 189, 248, 0.5), 0 0 64px rgba(30, 75, 216, 0.35);
+  --shadow-glow-purple: 0 0 12px rgba(168, 85, 247, 0.7), 0 0 36px rgba(124, 58, 237, 0.45), 0 0 72px rgba(124, 58, 237, 0.25);
+  --shadow-glow-gold: 0 0 10px rgba(255, 201, 51, 0.75), 0 0 28px rgba(255, 201, 51, 0.45), 0 0 60px rgba(224, 160, 23, 0.3);
+  --shadow-glow-green: 0 0 10px rgba(34, 224, 122, 0.8), 0 0 26px rgba(34, 224, 122, 0.45);
+  --shadow-glow-red: 0 0 10px rgba(255, 59, 78, 0.8), 0 0 26px rgba(255, 59, 78, 0.45);
+  --shadow-gold-bar: 0 0 12px rgba(255, 201, 51, 0.7);
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  /* ---- Blur ---- */
+  --blur-glass: 20px;
+  --blur-heavy: 32px;
+  --blur-chip: 12px;
+
+  /* ---- Easing ---- */
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-expo-inout: cubic-bezier(0.83, 0, 0.17, 1);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- Animations ---- */
+  --animate-live-pulse: livePulse 1.4s ease-in-out infinite;
+  --animate-ticker: tickerScroll 40s linear infinite;
+  --animate-rim-spin: rimSpin 6s linear infinite;
+  --animate-mesh-drift: meshDrift 30s ease-in-out infinite alternate;
+  --animate-flash-gold: flashGold 0.6s ease-out both;
+  --animate-float-slow: floatSlow 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+}
+
+/* ---- Raw gradient / glow custom properties ---- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --grad-brand: linear-gradient(135deg, #1e4bd8 0%, #7c3aed 100%);
+  --grad-brand-tri: linear-gradient(120deg, #0b1e5b 0%, #1e4bd8 45%, #7c3aed 100%);
+  --grad-electric: linear-gradient(90deg, #38bdf8 0%, #7c3aed 100%);
+  --grad-gold: linear-gradient(135deg, #ffde7a 0%, #ffc933 45%, #e0a017 100%);
+  --grad-live: linear-gradient(90deg, #22e07a 0%, #0f9e52 100%);
+  --grad-danger: linear-gradient(135deg, #ff3b4e 0%, #c81e30 100%);
+  --grad-silver: linear-gradient(135deg, #eaeff7 0%, #c7cedb 40%, #8a93a8 100%);
+  --glow-hero: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124, 58, 237, 0.35) 0%, rgba(30, 75, 216, 0.18) 40%, transparent 75%);
+  --glow-gold-r: radial-gradient(circle at 50% 50%, rgba(255, 201, 51, 0.3) 0%, transparent 70%);
+  --vignette: radial-gradient(ellipse 120% 120% at 50% 45%, transparent 55%, rgba(5, 6, 13, 0.75) 100%);
+  --bg-mesh:
+    radial-gradient(at 15% 20%, rgba(30, 75, 216, 0.2) 0px, transparent 50%),
+    radial-gradient(at 85% 15%, rgba(124, 58, 237, 0.18) 0px, transparent 50%),
+    radial-gradient(at 50% 90%, rgba(56, 189, 248, 0.1) 0px, transparent 50%);
+  --text-scrim: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ============================================================================
+   BASE
+   ============================================================================ */
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--color-base);
+    color: var(--color-ink-soft);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Kiosk: no scrollbars, no selection, no tap highlight */
+  .kiosk {
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: none;
+  }
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    background: transparent;
+  }
+  * {
+    scrollbar-width: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ============================================================================
+   COMPONENTS — glass, typography helpers, effects
+   ============================================================================ */
+@layer components {
+  .tabular {
+    font-feature-settings: "tnum" 1, "lnum" 1;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .glass {
+    background: rgba(26, 33, 56, 0.55);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+  }
+  .glass-heavy {
+    background: rgba(17, 22, 41, 0.72);
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    border: 1px solid rgba(168, 178, 201, 0.14);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+  }
+  .glass-chip {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+  }
+  /* Gradient-border premium glass (masked pseudo) */
+  .glass-neon {
+    position: relative;
+    background: rgba(17, 22, 41, 0.6);
+    backdrop-filter: blur(24px) saturate(170%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    border-radius: 18px;
+  }
+  .glass-neon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #38bdf8, #7c3aed, #ffc933);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .text-scrim {
+    text-shadow: var(--text-scrim);
+  }
+  .neon-blue {
+    text-shadow: 0 0 6px rgba(56, 189, 248, 0.9), 0 0 18px rgba(56, 189, 248, 0.55);
+  }
+  .neon-gold {
+    text-shadow: 0 0 6px rgba(255, 201, 51, 0.9), 0 0 20px rgba(255, 201, 51, 0.5);
+  }
+  .neon-green {
+    text-shadow: 0 0 6px rgba(34, 224, 122, 0.9), 0 0 18px rgba(34, 224, 122, 0.55);
+  }
+
+  /* Rotating conic neon rim border */
+  .rim-spin {
+    position: relative;
+    isolation: isolate;
+  }
+  .rim-spin::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(from var(--angle), #38bdf8, #7c3aed, #ffc933, #38bdf8);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: rimSpin 6s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Live indicator dot */
+  .live-dot {
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 999px;
+    background: var(--color-live);
+    animation: livePulse 1.4s ease-in-out infinite;
+  }
+}
+
+/* ============================================================================
+   KEYFRAMES
+   ============================================================================ */
+@keyframes livePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 6px rgba(34, 224, 122, 0.9), 0 0 14px rgba(34, 224, 122, 0.6);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(34, 224, 122, 1), 0 0 28px rgba(34, 224, 122, 0.8);
+    opacity: 0.55;
+  }
+}
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+@keyframes rimSpin {
+  to {
+    --angle: 360deg;
+  }
+}
+@keyframes meshDrift {
+  0% {
+    background-position: 0% 0%, 100% 0%, 50% 100%;
+  }
+  100% {
+    background-position: 6% 4%, 94% 6%, 52% 96%;
+  }
+}
+@keyframes flashGold {
+  0% {
+    background-color: rgba(255, 201, 51, 0.2);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }

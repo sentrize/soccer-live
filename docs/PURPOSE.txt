@@ -1,0 +1,539 @@
+=================================
+PROJECT PURPOSE
+=================================
+
+Build a world-class, fully automated Football World Cup Live TV platform designed for continuous 24/7 YouTube livestreaming.
+
+This is not a traditional sports website. It should feel like a premium television sports network with cinematic visuals, live match statistics, dynamic animations, and immersive broadcast-quality presentation.
+
+The platform should automatically collect live football data, update itself in real time, and run continuously without manual intervention.
+
+The objective is to create the most beautiful football dashboard on YouTube where fans can follow every match, tournament, standings, statistics, schedules, and breaking football news in one place.
+
+The livestream should keep viewers engaged even when no matches are being played by displaying upcoming fixtures, historical records, team comparisons, countdowns, rankings, and tournament insights.
+
+No copyrighted match footage, television broadcasts, or protected media should be displayed. Use only licensed or authorized live data and original visualizations.
+
+Target audience
+
+• Football Fans
+• FIFA World Cup Viewers
+• Sports Analysts
+• Journalists
+• Stream Viewers
+• Sports Bars
+• Cafes
+• Public Displays
+• Airports
+• Hotels
+• Schools
+
+The application should prioritize
+
+• Beautiful UI/UX
+• Live Match Updates
+• Broadcast Quality Graphics
+• Smooth Animations
+• High Performance
+• Reliability
+• 24/7 Stability
+
+The interface should constantly evolve with scene transitions, camera movements, animated statistics, and changing layouts to keep viewers watching for long periods.
+
+The final experience should feel like a combination of
+
+• FIFA Official Broadcast Graphics
+• ESPN FC
+• Fox Sports
+• Sky Sports
+• UEFA Champions League Graphics
+• Apple Event Visuals
+• Bloomberg TV Motion Design
+
+Everything should feel cinematic, premium, immersive, elegant, futuristic, and unforgettable.
+
+The application must be production-ready, modular, scalable, maintainable, and optimized for both 1080p and 4K YouTube livestreaming.
+
+=================================
+TECH STACK
+=================================
+
+• Next.js 15 App Router
+• TypeScript
+• Tailwind CSS
+• Framer Motion
+• React Three Fiber
+• Three.js
+• GSAP
+• Zustand
+• React Query
+• Lucide Icons
+
+Football Data
+
+• API-Football
+or
+• Sportmonks
+or
+• Football-Data.org
+
+=================================
+GENERAL DESIGN
+=================================
+
+Dark futuristic sports theme.
+
+Broadcast-quality interface.
+
+Animated stadium lighting.
+
+Glassmorphism.
+
+Beautiful gradients.
+
+Neon lighting.
+
+Dynamic reflections.
+
+Premium typography.
+
+Every screen should feel alive.
+
+Maintain 60 FPS.
+
+=================================
+3D BACKGROUND
+=================================
+
+Create a cinematic 3D stadium.
+
+Include
+
+• Rotating football
+• Stadium lights
+• Crowd lighting effects
+• Dynamic fog
+• Animated grass
+• Flying particles
+• Fireworks after goals
+• Confetti
+• Floating football icons
+• Depth of field
+• Lens flare
+• Dynamic shadows
+
+Camera slowly moves around the stadium.
+
+Background continuously animates.
+
+=================================
+HEADER
+=================================
+
+Display
+
+Football World Cup Live
+
+LIVE indicator
+
+Current Match Time
+
+Current UTC Time
+
+Current Date
+
+Tournament Logo
+
+=================================
+MAIN DASHBOARD
+=================================
+
+Display simultaneously
+
+Live Matches
+
+Upcoming Fixtures
+
+Finished Matches
+
+Tournament Bracket
+
+Current Standings
+
+Group Tables
+
+Top Scorers
+
+Top Assists
+
+Clean Sheets
+
+Possession Leaders
+
+Shots
+
+Corners
+
+Cards
+
+Expected Goals (xG)
+
+Ball Possession
+
+=================================
+LIVE MATCH CARD
+=================================
+
+Each card contains
+
+Home Team
+
+Away Team
+
+Flags
+
+Team Logos
+
+Current Score
+
+Match Timer
+
+Competition
+
+Venue
+
+Possession
+
+Shots
+
+Shots on Target
+
+Corners
+
+Yellow Cards
+
+Red Cards
+
+Expected Goals
+
+Formation
+
+Current Momentum
+
+Live Commentary Summary
+
+Animated Goal Indicator
+
+=================================
+GROUP TABLE
+=================================
+
+Display
+
+Played
+
+Won
+
+Draw
+
+Lost
+
+Goals
+
+Goal Difference
+
+Points
+
+Qualification Status
+
+Animated ranking changes.
+
+=================================
+RIGHT PANEL
+=================================
+
+Top Scorers
+
+Top Assists
+
+Best Goalkeepers
+
+Most Saves
+
+Player Ratings
+
+Golden Boot Race
+
+Golden Ball Race
+
+=================================
+LEFT PANEL
+=================================
+
+Tournament Bracket
+
+Upcoming Fixtures
+
+Today's Schedule
+
+Countdown to Next Match
+
+=================================
+BOTTOM TICKER
+=================================
+
+Continuously scrolling ticker.
+
+Display
+
+Breaking Football News
+
+Transfer News
+
+Injury Updates
+
+Official FIFA Announcements
+
+Weather at Stadium
+
+Match Alerts
+
+Kick-off Notifications
+
+=================================
+ANIMATIONS
+=================================
+
+Everything should animate.
+
+Goal celebration
+
+Score changes
+
+Team logos
+
+Ball movement
+
+Card animations
+
+Formation transitions
+
+Possession bars
+
+Statistics
+
+Countdown
+
+Loading
+
+Scene transitions
+
+Numbers animate smoothly.
+
+Cards float.
+
+Hover effects.
+
+3D tilt.
+
+Parallax.
+
+=================================
+SCENE ROTATION
+=================================
+
+Automatically switch every 30 seconds.
+
+Scenes include
+
+Global Dashboard
+
+Today's Matches
+
+Tournament Bracket
+
+Group Tables
+
+Top Players
+
+Golden Boot Race
+
+Live Statistics
+
+Team Comparison
+
+Historical Records
+
+Match Prediction
+
+Venue Information
+
+Player Spotlight
+
+=================================
+TEAM PAGES
+=================================
+
+Each national team has
+
+Flag
+
+Logo
+
+Coach
+
+Formation
+
+Recent Form
+
+Squad
+
+Star Players
+
+Average Age
+
+FIFA Ranking
+
+Tournament History
+
+Previous Results
+
+=================================
+MATCH DETAILS
+=================================
+
+Show
+
+Timeline
+
+Goals
+
+Substitutions
+
+VAR Decisions
+
+Yellow Cards
+
+Red Cards
+
+Possession
+
+Heat Map
+
+Passing Accuracy
+
+Expected Goals
+
+Momentum Graph
+
+=================================
+MICRO INTERACTIONS
+=================================
+
+Smooth hover animations.
+
+Animated buttons.
+
+Glow effects.
+
+Realistic transitions.
+
+Premium loading screens.
+
+=================================
+COLOR PALETTE
+=================================
+
+Primary
+
+Deep Blue
+
+Royal Purple
+
+White
+
+Accent
+
+Gold
+
+Green
+
+Red
+
+Silver
+
+Use glowing gradients throughout.
+
+=================================
+TYPOGRAPHY
+=================================
+
+Modern
+
+Large
+
+Broadcast Quality
+
+Bold
+
+Highly Readable
+
+=================================
+PERFORMANCE
+=================================
+
+Maintain 60 FPS.
+
+Lazy loading.
+
+Code splitting.
+
+Suspense.
+
+Optimized Three.js rendering.
+
+React Query caching.
+
+=================================
+BONUS FEATURES
+=================================
+
+Live World Clock
+
+Match Countdown
+
+3D Rotating Football
+
+Animated Stadium
+
+Fireworks After Goals
+
+Confetti Effects
+
+AI Match Summary
+
+Historical World Cup Records
+
+Greatest Goals Timeline
+
+Legend Spotlight
+
+Interactive Tournament Bracket
+
+Animated Globe Showing Match Locations
+
+Live Stadium Weather
+
+Crowd Noise Visualization
+
+=================================
+FINAL RESULT
+=================================
+
+The final product should look like a multi-million-dollar international sports television broadcast.
+
+Viewers should immediately feel like they are watching a premium sports network rather than a normal website.
+
+The application should be visually stunning, cinematic, futuristic, highly interactive, and optimized for continuous 24/7 YouTube livestreaming.
+
+All code must follow modern best practices, be modular, reusable, scalable, well-documented, and production-ready.

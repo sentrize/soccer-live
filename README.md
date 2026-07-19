@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⚽ Football World Cup Live
 
-## Getting Started
+A world-class, fully automated **Football World Cup Live TV** platform built for continuous **24/7 YouTube livestreaming**. Not a website — a broadcast: cinematic 3D stadium, live match statistics, animated scene rotation, and broadcast-quality graphics inspired by FIFA, UEFA Champions League, ESPN FC, Sky Sports and Apple/Bloomberg motion design.
 
-First, run the development server:
+Everything runs autonomously from a simulated (or real) live World Cup 2026 data feed and rotates through ~15 scenes every ~30 seconds, so the stream stays engaging even when no match is being played.
+
+## Tech stack
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · React Three Fiber / Three.js · GSAP · Zustand · TanStack Query · Lucide.
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install          # already done in this repo
+npm run dev          # http://localhost:3000  (dashboard)  ·  /broadcast (OBS kiosk)
+npm run build && npm run start   # production
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+No API key is required — the app ships with a realistic, deterministic **simulated** World Cup feed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Live data (Football-Data.org — free)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`.env.local` is preconfigured for Football-Data.org. To go live:
 
-## Learn More
+1. Get a free token at https://www.football-data.org/client/register
+2. Put it in `.env.local`: `FOOTBALL_DATA_TOKEN=your_token`
+3. Rebuild + start: `npm run build && npm run start` (the `NEXT_PUBLIC_*` provider flag is baked at build time).
 
-To learn more about Next.js, take a look at the following resources:
+How it works: a server route `/api/snapshot` fetches the real feed (token stays server-side) and the client polls it; a 15s server cache respects the free tier's 10 req/min limit. **If the token is missing or the World Cup feed is unavailable, it automatically falls back to the simulation** so the stream never goes dark.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Free-tier scope: real **fixtures, scores, standings, top scorers**. It does **not** include live minute, possession/shots/xG, or lineups — those panels stay sparse on real data. For full live richness use API-Football or Sportmonks (set `NEXT_PUBLIC_DATA_PROVIDER` + the matching key); all three are implemented behind one `DataProvider` interface. Set `NEXT_PUBLIC_DATA_PROVIDER=simulation` to force the always-rich simulated feed.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Routes
 
-## Deploy on Vercel
+| Route | Purpose |
+|---|---|
+| `/` | Main dashboard (operator preview of the broadcast) |
+| `/broadcast` | Fullscreen chrome-less kiosk — **the OBS capture target** |
+| `/team/[id]` | Team profile |
+| `/match/[id]` | Match detail |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Streaming to YouTube (OBS)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Point OBS at `http://localhost:3000/broadcast` (Browser Source, 1920×1080 or 3840×2160) and stream to YouTube. Full encoder/bitrate/reliability guidance is in [`docs/specs/STREAMING_OPS.md`](docs/specs/STREAMING_OPS.md). Operator keys on `/broadcast`: `Space` pause, `→` next scene, `P` pin, `1–9` jump to a scene.
+
+## Architecture
+
+- **Data layer** (`src/lib/data`, `src/lib/sim`) — provider-agnostic domain model; a deterministic simulation engine produces a live `TournamentSnapshot` pushed into React Query.
+- **Scene director** (`src/lib/store`) — a Zustand state machine that weights scene selection toward live action, interrupts for goals, and drives the 3D camera.
+- **3D stadium** (`src/components/three`) — one persistent R3F `<Canvas>`; scenes swap camera/content.
+- **HUD** (`src/components/ui`, `src/components/broadcast`, `src/components/scenes`) — layered 2D broadcast graphics on a fixed 1920×1080 stage scaled to any output.
+
+Design/architecture/data/animation/3D/streaming specs live in [`docs/specs/`](docs/specs/) (produced by a 30-agent research pass; see `docs/PURPOSE.txt` for the original brief).
