@@ -15,7 +15,9 @@ export const revalidate = 0;
 
 type Cache = { snapshot: TournamentSnapshot; source: string; ts: number };
 const g = globalThis as unknown as { __wcSnapCache?: Cache };
-const TTL_MS = 15_000;
+// Simulation refreshes fast (kept lively); real feeds cache longer to respect
+// free-tier rate limits (Football-Data.org = 10 req/min).
+const TTL_MS = config.provider === "simulation" ? 1200 : 15_000;
 
 function simFallback(): TournamentSnapshot {
   const engine = getSimEngine();
